@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: crt_db
+    environment:
+      POSTGRES_USER: crt_user
+      POSTGRES_PASSWORD: crt_password
+      POSTGRES_DB: crt_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+      - ./database/migrations/002_functions_and_triggers.sql:/docker-entrypoint-initdb.d/002_functions_and_triggers.sql
+      - ./database/seeds/001_seed_roles.sql:/docker-entrypoint-initdb.d/003_seed_roles.sql
+      - ./database/seeds/002_seed_achievements.sql:/docker-entrypoint-initdb.d/004_seed_achievements.sql
+      - ./database/seeds/003_seed_categories.sql:/docker-entrypoint-initdb.d/005_seed_categories.sql
+      - ./database/seeds/004_seed_admin.sql:/docker-entrypoint-initdb.d/006_seed_admin.sql
+      - ./database/seeds/005_seed_sample_data.sql:/docker-entrypoint-initdb.d/007_seed_sample_data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crt_user -d crt_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: crt_backend
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgres://crt_user:crt_password@db:5432/crt_platform
+      JWT_ACCESS_SECRET: super_secret_jwt_access_key_12345
+      JWT_REFRESH_SECRET: super_secret_jwt_refresh_key_54321
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+      BCRYPT_ROUNDS: 12
+      PORT: 5000
+      NODE_ENV: production
+      FRONTEND_URL: http://localhost:3000
+      JUDGE0_API_URL: https://judge0-ce.p.rapidapi.com
+      JUDGE0_API_KEY: ""
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: crt_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

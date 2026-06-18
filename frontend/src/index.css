@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0f1e;
+  --color-surface: #111827;
+  --color-card: #1a2236;
+  --color-border: #2a3550;
+  
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-foreground: #ffffff;
+  
+  --color-accent: #8b5cf6;
+  --color-muted: #94a3b8;
+  --color-foreground: #f1f5f9;
+
+  --color-dark-100: #0a0f1e;
+  --color-dark-200: #111827;
+  --color-dark-300: #1a2236;
+  --color-dark-400: #2a3550;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --animate-fade-in: fadeIn 0.3s ease-out forwards;
+  --animate-slide-up: slideUp 0.4s ease-out forwards;
+  --animate-pulse-glow: pulseGlow 2s infinite ease-in-out;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.2); }
+    50% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.6); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-100 font-sans antialiased overflow-x-hidden;
+    background-color: #0a0f1e;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-400 rounded-full hover:bg-primary;
+}
+
+/* Custom Utilities */
+.glass-card {
+  @apply bg-slate-900/60 backdrop-blur-md border border-border/40 rounded-xl shadow-xl;
+}
+
+.btn-primary {
+  @apply px-4 py-2 bg-primary hover:bg-primary-hover text-white font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-dark-300 hover:bg-dark-400 border border-border text-slate-200 font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-500/50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 bg-dark-200 border border-border rounded-lg text-slate-100 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.badge-easy {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+}
+
+.badge-medium {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20;
+}
+
+.badge-hard {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20;
+}
+
+.badge-very-hard {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20;
+}
